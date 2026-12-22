@@ -4,7 +4,16 @@
 
 **Everyone said yes. Nobody meant the same thing.** Blind Sketch shows what your team and client misunderstood before you build it, right inside Jira.
 
+🚀 **[Install Blind Sketch in Jira](https://developer.atlassian.com/console/install/abd77ef9-4b4b-4ff0-824e-229e701b7792?signature=AYABeJwtzMpKJdZyzO64AtWQt7YAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB2YKVmKwjG%2BFGpQxjcz6mVgAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDAzeP9pzST5r7mm%2FRgIBEIA7l1WgmN%2FoOgtV%2BLOYt7aAVippcrcRPO23rYMQddyI3fOLi%2Fv4dQZAaVi0wSVHiytxOzhfcAUDwUMahXYAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgH1iZg5t7qtk7ILwF3nZCz2AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMa9RduWvOxY%2BKJEifAgEQgDviaZhYicx2TXfI6%2FY%2FObM9a6QqW4NGK6RzOcU704nXwiIIlWRSwIgcA%2F444iMbDBi4L5%2FXfM3wDfuSbAAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAbZ8zGERrBG8fAELUwd1s0EAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAy0OsxFSI4IL2qEzjUCARCAOwsqHNO81HLAJU9kCCXoTiIWyLj56PybTj5%2FhP9v77nVg2jHtmpAcUsCHDYlCh%2FygKOVUiwdYtMOu4tiAgAAAAAMAAAQAAAAAAAAAAAAAAAAAK7HaBcW48ozuJomKdgYMnn%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADLQwIlYqWD4ly3d%2BKPLVZbhBIFXIrEmmRk2Fkxidfw69GtImd55I1ovKM9wsV%2BGWjhRlwjdlxQJlU6WlYtdLpJZiTE%3D&product=jira&product=confluence)**
+
 ▶️ [Watch the 3-minute video](https://youtu.be/wmZDdkdpEv0)
+
+## Try it in 2 minutes
+1. Open the install link above, choose your Jira site and install. You need to be an admin of that site.
+2. In Jira, open **Apps**, then **Blind Sketch**.
+3. Type `I want a website for my hot dog shop. No login please.` and choose **Draw now**.
+4. Add a few pieces, including **Login**, then choose **Done** and answer the questions.
+5. Choose **Play with sample teammates**, place a bet, then flip the ghost's card.
 
 ## How it works
 1. **Draw.** Everyone gets 60 seconds to sketch what they picture, in secret.
