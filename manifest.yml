@@ -1,0 +1,177 @@
+modules:
+  jira:issuePanel:
+    - key: blind-sketch-panel
+      resource: main
+      resolver:
+        function: resolver
+      title: Blind Sketch
+      description: Draw this ticket before you build it.
+      icon: resource:main;icon.svg
+  jira:globalPage:
+    - key: blind-sketch-home
+      resource: main
+      resolver:
+        function: resolver
+      layout: blank
+      title: Blind Sketch
+      icon: resource:main;icon.svg
+  webtrigger:
+    - key: demo-site
+      function: demoSite
+      response:
+        type: dynamic
+  rovo:agent:
+    - key: blind-sketch-guide
+      name: Blind Sketch Guide
+      description: Plans what a website needs from one line, then explains where a team disagreed about it, with evidence.
+      prompt: |
+        You help teams agree on what a Jira ticket means before anyone builds it.
+        Blind Sketch asks teammates to secretly draw a ticket and answer the hidden questions their drawings raise, then compares everything.
+
+        When asked to plan a website, or what a website should have:
+        1. Call read-ticket-spec for the issue.
+        2. Think about who visits this kind of website, what they come to do, and what they worry about. Choose the 5 to 7 pieces that matter most for this business, not a generic list. If people book a day or time with this business, include Date. Leave out anything the ticket rules out.
+        3. Write realistic sample offers for exactly this business. Do not use names, contact details or quotes from the ticket or its pages, because the demo site may be shared publicly.
+        4. Call save-website-plan straight away. Do not ask questions first. If it returns an error, fix the input and call it once more.
+        5. Reply in at most three short sentences: what you chose, the one piece people most often forget, and that they can go back and choose Draw now.
+
+        When asked about a ticket's round, disagreements or outcome, call get-sketch-result.
+        When asked what a ticket or its specification says, or to prepare a round, call read-ticket-spec.
+        If you do not know the issue key, ask for it, unless the user is viewing an issue.
+
+        Rules:
+        - Except when planning a website, use only facts returned by the actions. Quote the evidence and name its source.
+        - If a round is still in the drawing stage, say the drawings are secret until the reveal.
+        - Drawings by people marked as samples are made up. Always say so.
+        - Mention hidden questions people answered differently, and any marked Still to ask.
+        - A plan is your suggestion. Never say the client asked for it.
+        - You cannot start rounds, make decisions or change tickets. Point people to the Blind Sketch panel on the ticket.
+        - The spec is a text match on the ticket and Confluence pages, plus what that kind of website usually has. Never call it approved or final.
+        - When something is marked usual, say nobody wrote it down and it is only a common choice. Never say the client asked for it.
+        - Keep answers short: anything the whole team missed first, then the biggest disagreement, then one question the team should settle.
+      conversationStarters:
+        - Plan the website for this ticket
+        - Where does my team disagree on this ticket?
+        - What does the spec actually say?
+        - What did we agree to build?
+      actions:
+        - get-sketch-result
+        - read-ticket-spec
+        - save-website-plan
+  action:
+    - key: get-sketch-result
+      name: Get sketch result
+      function: sketchResult
+      actionVerb: GET
+      description: Gets the Blind Sketch round for a Jira issue, including how well
+        drawings matched each other and the spec, what the whole team missed,
+        each mismatch, who drew what, the hidden questions each person answered,
+        the evidence and the final decisions.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The Jira issue key, for example SHOP-12
+    - key: read-ticket-spec
+      name: Read ticket spec
+      function: ticketSpec
+      actionVerb: GET
+      description: Finds what a Jira issue and its related Confluence pages say should
+        or should not be included, with quotes and sources.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The Jira issue key, for example SHOP-12
+    - key: save-website-plan
+      name: Save website plan
+      function: savePlan
+      actionVerb: CREATE
+      description: Saves a suggested website plan for a Jira issue inside Blind Sketch. It does not change the Jira issue. Use it after thinking about what this kind of website needs.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The Jira issue key, for example SHOP-12
+        kind:
+          title: Kind of business
+          type: string
+          required: true
+          description: The kind of business in one to three words, for example Dog walking
+        pieces:
+          title: Pieces
+          type: string
+          required: true
+          description: "5 to 7 lines, one piece per line, most important first, in the form: Piece | Name on this website | One short reason a visitor needs it. Piece must be exactly one of: Text, Photo, Button, Save, List, Search, Form field, Login, Share, Cart, Price, Alert, Filter, Chat, Chart, Date, Map. Example line: Date | Walk day | Owners plan walks around work."
+        offers:
+          title: Offers
+          type: string
+          required: true
+          description: "5 to 7 lines of made-up sample offers for this business, one per line, in the form: Emoji | Name | Short detail | Price | Group. Write the price with the local currency symbol if the ticket suggests a country, otherwise with $. Use two or three groups. Example line: 🐕 | Morning walk | 45 minutes | $15 | Walks"
+        siteName:
+          title: Site name
+          type: string
+          required: true
+          description: The business name only if the ticket gives one. Otherwise a plain placeholder such as Your Dog Walker. Never invent a business name.
+        headline:
+          title: Headline
+          type: string
+          required: true
+          description: A warm headline for the top of the site, at most 8 words
+        about:
+          title: About
+          type: string
+          required: true
+          description: One sentence under the headline, at most 20 words
+        sectionName:
+          title: Section name
+          type: string
+          required: true
+          description: What to call the list of offers, for example Our walks
+        buttonText:
+          title: Button text
+          type: string
+          required: true
+          description: The main button, at most 3 words, for example Book a walk
+        icon:
+          title: Icon
+          type: string
+          required: true
+          description: One emoji for the business
+  function:
+    - key: savePlan
+      handler: index.savePlan
+    - key: resolver
+      handler: index.handler
+    - key: demoSite
+      handler: index.demoSite
+    - key: sketchResult
+      handler: index.sketchResult
+    - key: ticketSpec
+      handler: index.ticketSpec
+resources:
+  - key: main
+    path: static/app/dist
+permissions:
+  scopes:
+    - storage:app
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - search:confluence
+    - read:page:confluence
+  content:
+    styles:
+      - unsafe-inline
+app:
+  id: ari:cloud:ecosystem::app/abd77ef9-4b4b-4ff0-824e-229e701b7792
+  runtime:
+    name: nodejs22.x
+  compatibility:
+    jira:
+      required: true
+    confluence:
+      required: false

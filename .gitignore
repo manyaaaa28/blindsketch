@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+*.log
+.claude/
+video/
+SUBMISSION.md
+devpost/PASTE-THIS.md
